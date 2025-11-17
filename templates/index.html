@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lap and Service - Professional Laptop Repair</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4361EE',
+                        secondary: '#06D6A0',
+                        accent: '#FFD166',
+                        dark: '#1E1E2C',
+                        light: '#F8F9FA'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .hero-pattern { background: linear-gradient(135deg, #4361EE 0%, #3A0CA3 100%); }
+        .service-card:hover { transform: translateY(-5px); }
+        .gradient-text { background: linear-gradient(135deg, #4361EE 0%, #06D6A0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+        .form-tab { cursor: pointer; }
+        .form-tab.active { border-bottom: 3px solid #4361EE; }
+        .page { display: none; }
+        .page.active { display: block; }
+        
+        /* Background images for auth pages */
+        .login-bg {
+            background: linear-gradient(rgba(18, 18, 38, 0.8), rgba(18, 18, 38, 0.8)), 
+                        url('https://images.unsplash.com/photo-1547082299-de196ea013d6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .register-bg {
+            background: linear-gradient(rgba(18, 18, 38, 0.8), rgba(18, 18, 38, 0.8)), 
+                        url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .auth-container {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white font-bold text-2xl mr-3">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Lap & <span class="text-primary">Service</span></h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#" class="text-primary font-semibold nav-link" data-page="home">Home</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition">Services</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition">Pricing</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition">About Us</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="/nav_login" class="bg-primary text-white px-4 py-2 rounded-full hover:bg-blue-600 transition text-sm md:px-6 md:py-2 md:text-base">Login</a>
+                    <a href="/nav_register" class="bg-secondary text-white px-4 py-2 rounded-full hover:bg-green-500 transition text-sm md:px-6 md:py-2 md:text-base">Sign Up</a>
+                    <button class="md:hidden text-gray-600">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-pattern text-white py-16 md:py-24">
+            <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Professional Laptop Repair Services</h2>
+                    <p class="text-xl mb-8">Fast, reliable, and affordable laptop repair services. We fix all brands and models with a 6-month warranty on all repairs.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-white text-primary px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition">Book a Repair</button>
+                        <button class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-primary transition">Contact Us</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-blue-300 rounded-2xl rotate-6 opacity-50"></div>
+                        <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" alt="Laptop Repair Service" class="relative rounded-2xl shadow-xl w-full max-w-md">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-4">Our Services</h2>
+                <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">We offer comprehensive laptop repair services to get your device back in perfect condition.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service 1 -->
+                    <div class="service-card bg-light rounded-2xl p-6 text-center hover:shadow-lg transition duration-300">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-tachometer-alt text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Performance Upgrade</h3>
+                        <p class="text-gray-600">SSD installation, RAM upgrade, and software optimization.</p>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="service-card bg-light rounded-2xl p-6 text-center hover:shadow-lg transition duration-300">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-bug text-secondary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Virus Removal</h3>
+                        <p class="text-gray-600">Complete virus removal and system protection installation.</p>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="service-card bg-light rounded-2xl p-6 text-center hover:shadow-lg transition duration-300">
+                        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-tools text-accent text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Hardware Repair</h3>
+                        <p class="text-gray-600">Screen replacement, keyboard repair, and component fixing.</p>
+                    </div>
+                    
+                    <!-- Service 4 -->
+                    <div class="service-card bg-light rounded-2xl p-6 text-center hover:shadow-lg transition duration-300">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-database text-red-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Data Recovery</h3>
+                        <p class="text-gray-600">Retrieve your important files from damaged or corrupted drives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-4">Why Choose Us</h2>
+                <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">We provide exceptional laptop repair services with a focus on quality and customer satisfaction.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-md flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Quick Turnaround</h3>
+                        <p class="text-gray-600">Most repairs completed within 24 hours with our express service option.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-md flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-secondary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Quality Warranty</h3>
+                        <p class="text-gray-600">6-month warranty on all repairs and replaced components.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-md flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-accent text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Expert Technicians</h3>
+                        <p class="text-gray-600">Certified professionals with years of experience in laptop repair.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-4">What Our Customers Say</h2>
+                <p class="text-gray-600 text-center max-w-2xl mx-auto mb-12">Don't just take our word for it - hear from our satisfied customers.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-light p-6 rounded-2xl">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold mr-3">JD</div>
+                            <div>
+                                <h4 class="font-semibold">John Doe</h4>
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600">"My laptop was repaired in less than a day! The service was exceptional and the staff was very professional."</p>
+                    </div>
+                    
+                    <div class="bg-light p-6 rounded-2xl">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold mr-3">SM</div>
+                            <div>
+                                <h4 class="font-semibold">Sarah Miller</h4>
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600">"I thought I had lost all my data, but the team at Lap and Service recovered everything. Highly recommended!"</p>
+                    </div>
+                    
+                    <div class="bg-light p-6 rounded-2xl">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold mr-3">RJ</div>
+                            <div>
+                                <h4 class="font-semibold">Robert Johnson</h4>
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600">"Reasonable prices and quality service. My laptop is working like new after the SSD upgrade."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 bg-primary text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-6">Need Laptop Repair Services?</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">Contact us today for a free diagnosis and quote. We're here to help!</p>
+                <button class="bg-white text-primary px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition">Book a Repair</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Lap & Service</h3>
+                    <p class="text-gray-400">Professional laptop repair and maintenance services with warranty.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Pricing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400"><i class="fas fa-map-marker-alt mr-2"></i> 123 Tech Street, Laptop City</li>
+                        <li class="text-gray-400"><i class="fas fa-phone mr-2"></i> (555) 123-4567</li>
+                        <li class="text-gray-400"><i class="fas fa-envelope mr-2"></i> info@lapandservice.com</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 Lap & Service. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

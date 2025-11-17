@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Login and Register - Lap and Service</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: "#4361EE",
+                            secondary: "#06D6A0",
+                            accent: "#FFD166",
+                            dark: "#1E1E2C",
+                            light: "#F8F9FA",
+                            error: "#EF4444",
+                        },
+                    },
+                },
+            };
+        </script>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+            body {
+                font-family: "Poppins", sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Background image */
+            .auth-bg {
+                background: linear-gradient(
+                        rgba(18, 18, 38, 0.85),
+                        rgba(18, 18, 38, 0.9)
+                    ),
+                    url("https://images.unsplash.com/photo-1547082299-de196ea013d6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80");
+                background-size: cover;
+                background-position: center;
+                min-height: 100vh;
+            }
+
+            .auth-container {
+                backdrop-filter: blur(10px);
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            }
+
+            .form-section {
+                display: none;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+            .form-section.active {
+                display: block;
+                opacity: 1;
+            }
+
+            .tab-button {
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .tab-button.active {
+                background-color: rgba(67, 97, 238, 0.2);
+                border-bottom: 3px solid #4361ee;
+            }
+
+            .error-message {
+                display: none;
+                color: #ef4444;
+                font-size: 0.875rem;
+                margin-top: 0.25rem;
+            }
+
+            input.error {
+                border-color: #ef4444;
+            }
+
+            input.success {
+                border-color: #06d6a0;
+            }
+        </style>
+    </head>
+    <body class="bg-gray-900">
+        {% if request.args.get('error') %}
+          <script>
+            alert("{{ request.args.get('error') }}");
+          </script>
+        {% endif %}
+        <!-- Auth Container -->
+          <section class="auth-bg flex items-center justify-center py-16 px-4">
+            <div class="w-full max-w-md mx-auto auth-container rounded-xl shadow-2xl overflow-hidden p-8">
+              <!-- Tabs -->
+              <div class="flex mb-8 bg-dark bg-opacity-50 rounded-lg p-1">
+                <div class="w-1/2 text-center">
+                  <div id="login-tab" class="tab-button py-3 rounded-lg text-white font-semibold active">
+                    <i class="fas fa-sign-in-alt mr-2"></i> Login
+                  </div>
+                </div>
+                <div class="w-1/2 text-center">
+                  <div id="register-tab" class="tab-button py-3 rounded-lg text-white font-semibold">
+                    <i class="fas fa-user-plus mr-2"></i> Register
+                  </div>
+                </div>
+              </div>
+            
+              <!-- Login Section -->
+              <div id="login-section" class="form-section active">
+                <div class="text-center mb-8">
+                  <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                    <i class="fas fa-laptop"></i>
+                  </div>
+                  <h2 class="text-3xl font-bold text-white">Login to Your Account</h2>
+                  <p class="text-gray-300">Welcome back! Please enter your details</p>
+                </div>
+              
+                <form id="loginForm" novalidate action="/login" method="post">
+                  <div class="mb-4">
+                    <label class="block text-gray-300 mb-2" for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email" class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white bg-opacity-90" placeholder="Enter your email" />
+                    <div id="login-email-error" class="error-message">Please enter a valid email address</div>
+                  </div>
+                
+                  <div class="mb-6 relative">
+                    <label class="block text-gray-300 mb-2" for="login-password">Password</label>
+                    <input type="password" name="password" id="login-password" class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white bg-opacity-90 pr-10" placeholder="Enter your password" minlength="6" />
+                    <button type="button" id="toggle-password" class="absolute right-3 top-10 text-gray-500">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <div id="login-password-error" class="error-message">Password must be at least 6 characters</div>
+                  </div>
+                
+                  <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                      <input type="checkbox" id="remember" class="w-4 h-4 text-primary rounded focus:ring-primary" />
+                      <label for="remember" class="ml-2 text-sm text-gray-300">Remember me</label>
+                    </div>
+                    <a href="#" class="text-sm text-primary hover:underline">Forgot password?</a>
+                  </div>
+                
+                  <button type="button" id="loginButton" class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition mb-4">Login</button>
+                
+                  <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                      <div class="w-full border-t border-gray-400"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                      <span class="px-2 bg-transparent text-gray-300">Or continue with</span>
+                    </div>
+                  </div>
+                
+                  <div class="grid grid-cols-2 gap-4 mb-6">
+                    <button type="button" class="py-2 px-4 flex justify-center items-center bg-white hover:bg-gray-100 text-gray-800 w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg">
+                      <i class="fab fa-google mr-2 text-red-600"></i> Google
+                    </button>
+                    <button type="button" class="py-2 px-4 flex justify-center items-center bg-white hover:bg-gray-100 text-gray-800 w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg">
+                      <i class="fab fa-facebook-f mr-2 text-blue-600"></i> Facebook
+                    </button>
+                  </div>
+                </form>
+              </div>
+            
+              <!-- Register Section -->
+              <div id="register-section" class="form-section">
+                <div class="text-center mb-8">
+                  <div class="w-16 h-16 rounded-full bg-secondary flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                    <i class="fas fa-user-plus"></i>
+                  </div>
+                  <h2 class="text-3xl font-bold text-white">Create an Account</h2>
+                  <p class="text-gray-300">Join us today and get access to exclusive features</p>
+                </div>
+              
+                <form id="registerForm" novalidate action="/register" method="post">
+                  <div class="mb-4">
+                    <label class="block text-gray-300 mb-2" for="register-name">Full Name</label>
+                    <input type="text" id="register-name" name="name" class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white bg-opacity-90" placeholder="Enter your full name" required minlength="2" />
+                    <div id="register-name-error" class="error-message">Please enter your full name</div>
+                  </div>
+                
+                  <div class="mb-4">
+                    <label class="block text-gray-300 mb-2" for="register-email">Email</label>
+                    <input type="email" id="register-email" name="email" class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white bg-opacity-90" placeholder="Enter your email" required />
+                    <div id="register-email-error" class="error-message">Please enter a valid email address</div>
+                  </div>
+                
+                  <div class="mb-4">
+                    <label class="block text-gray-300 mb-2" for="register-phone">Phone Number</label>
+                    <input type="tel" id="register-phone" name="phone" class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white bg-opacity-90" placeholder="Enter your phone number" pattern="[0-9]{10,15}" />
+                    <div id="register-phone-error" class="error-message">Please enter a valid phone number (10-15 digits)</div>
+                  </div>
+                
+                  <div class="mb-4">
+                    <label class="block text-gray-300 mb-2" for="register-password">Password</label>
+                    <div class="relative">
+                      <input type="password" id="register-password" name="password" class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white bg-opacity-90 pr-10" placeholder="Create a password" required minlength="6" />
+                      <span id="toggle-register-password" class="absolute inset-y-0 right-3 flex items-center cursor-pointer text-gray-500"><i class="fa fa-eye"></i></span>
+                    </div>
+                    <div id="register-password-error" class="error-message">Password must be at least 6 characters</div>
+                  </div>
+                
+                  <div class="mb-4">
+                    <label class="block text-gray-300 mb-2" for="register-confirm">Confirm Password</label>
+                    <div class="relative">
+                      <input type="password" id="register-confirm" name="confirmPassword" class="w-full px-4 py-2 border border-gray-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-white bg-opacity-90 pr-10" placeholder="Confirm your password" required />
+                      <span id="toggle-register-confirm" class="absolute inset-y-0 right-3 flex items-center cursor-pointer text-gray-500"><i class="fa fa-eye"></i></span>
+                    </div>
+                    <div id="register-confirm-error" class="error-message">Passwords do not match</div>
+                  </div>
+                
+                  <div class="mb-4">
+                    <div class="flex items-center">
+                      <input type="checkbox" id="terms" name="terms" class="w-4 h-4 text-primary rounded focus:ring-primary" required />
+                      <label for="terms" class="ml-2 text-sm text-gray-300">I agree to the <a href="#" class="text-primary hover:underline">Terms and Conditions</a></label>
+                    </div>
+                    <div id="terms-error" class="error-message">You must agree to the terms and conditions</div>
+                  </div>
+                
+                  <button id="register_button" class="w-full bg-secondary text-white py-3 rounded-lg font-semibold hover:bg-green-500 transition mb-4">Create Account</button>
+                
+                  <div class="relative my-6">
+                    <div class="absolute inset-0 flex items-center">
+                      <div class="w-full border-t border-gray-400"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                      <span class="px-2 bg-transparent text-gray-300">Or sign up with</span>
+                    </div>
+                  </div>
+                
+                  <div class="grid grid-cols-2 gap-4 mb-6">
+                    <button type="button" class="py-2 px-4 flex justify-center items-center bg-white hover:bg-gray-100 text-gray-800 w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg">
+                      <i class="fab fa-google mr-2 text-red-600"></i> Google
+                    </button>
+                    <button type="button" class="py-2 px-4 flex justify-center items-center bg-white hover:bg-gray-100 text-gray-800 w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg">
+                      <i class="fab fa-facebook-f mr-2 text-blue-600"></i> Facebook
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+        <script>
+            $(document).ready(function () {
+                  if (window.location.pathname === "/nav_login") showSection("login");
+                  else showSection("register");
+
+                  function showSection(section) {
+                      $(".form-section").removeClass("active");
+                      $(".tab-button").removeClass("active");
+                      if (section === "login") {
+                          if(!window.location.pathname.includes('login')){
+                            window.location.pathname = '/nav_login'
+                          }
+                          $("#login-section").addClass("active");
+                          $("#login-tab").addClass("active");
+                      } else {
+                       if(!window.location.pathname.includes('register')){
+                            window.location.pathname = '/nav_register'
+                          }
+                          $("#register-section").addClass("active");
+                          $("#register-tab").addClass("active");
+                      }
+                  }
+
+                  $("#login-tab").on("click", () => showSection("login"));
+                  $("#register-tab").on("click", () => showSection("register"));
+
+                  function showError(input, errorElement, message) {
+                      $(input).addClass("error").removeClass("success");
+                      $(errorElement).text(message).show();
+                  }
+
+                  function showSuccess(input, errorElement) {
+                      $(input).removeClass("error").addClass("success");
+                      $(errorElement).hide();
+                  }
+
+                  function validateEmail(email) {
+                      const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                      return re.test(String(email).toLowerCase());
+                  }
+
+                  $("#loginButton").on("click", function (e) {
+                      e.preventDefault();
+                      let isValid = true;
+                      let loginEmail = $("#login-email");
+                      let loginPassword = $("#login-password");
+
+                      if (!loginEmail.val().trim()) {
+                          showError(loginEmail, "#login-email-error", "Email is required");
+                          isValid = false;
+                      } else if (!validateEmail(loginEmail.val())) {
+                          showError(loginEmail, "#login-email-error", "Please enter a valid email");
+                          isValid = false;
+                      } else showSuccess(loginEmail, "#login-email-error");
+
+                      if (!loginPassword.val().trim()) {
+                          showError(loginPassword, "#login-password-error", "Password is required");
+                          isValid = false;
+                      } else if (loginPassword.val().length < 6) {
+                          showError(loginPassword, "#login-password-error", "Password must be at least 6 characters");
+                          isValid = false;
+                      } else showSuccess(loginPassword, "#login-password-error");
+
+                      if (isValid) {
+
+                          checkEmail(loginEmail.val())
+                      }else{
+                        localStorage.removeItem("rememberedEmail")
+                      }
+                  });
+
+                  $("#register_button").on("click", function (e) {
+                      e.preventDefault();
+                      let isValid = true;
+                      let registerName = $("#register-name"),
+                          registerEmail = $("#register-email"),
+                          registerPhone = $("#register-phone"),
+                          registerPassword = $("#register-password"),
+                          registerConfirm = $("#register-confirm"),
+                          registerTerms = $("#terms");
+
+                      if (!registerName.val().trim()) {
+                          showError(registerName, "#register-name-error", "Full name is required");
+                          isValid = false;
+                      } else if (registerName.val().trim().length < 2) {
+                          showError(registerName, "#register-name-error", "Name must be at least 2 characters");
+                          isValid = false;
+                      } else showSuccess(registerName, "#register-name-error");
+
+                      if (!registerEmail.val().trim()) {
+                          showError(registerEmail, "#register-email-error", "Email is required");
+                          isValid = false;
+                      } else if (!validateEmail(registerEmail.val())) {
+                          showError(registerEmail, "#register-email-error", "Please enter a valid email");
+                          isValid = false;
+                      } else showSuccess(registerEmail, "#register-email-error");
+
+                      if (registerPhone.val().trim() && !/^[0-9]{10,15}$/.test(registerPhone.val())) {
+                          showError(registerPhone, "#register-phone-error", "Please enter a valid phone number (10-15 digits)");
+                          isValid = false;
+                      } else showSuccess(registerPhone, "#register-phone-error");
+
+                      if (!registerPassword.val().trim()) {
+                          showError(registerPassword, "#register-password-error", "Password is required");
+                          isValid = false;
+                      } else if (registerPassword.val().length < 6) {
+                          showError(registerPassword, "#register-password-error", "Password must be at least 6 characters");
+                          isValid = false;
+                      } else showSuccess(registerPassword, "#register-password-error");
+
+                      if (!registerConfirm.val().trim()) {
+                          showError(registerConfirm, "#register-confirm-error", "Please confirm your password");
+                          isValid = false;
+                      } else if (registerPassword.val() !== registerConfirm.val()) {
+                          showError(registerConfirm, "#register-confirm-error", "Passwords do not match");
+                          isValid = false;
+                      } else showSuccess(registerConfirm, "#register-confirm-error");
+
+                      if (!registerTerms.is(":checked")) {
+                          $("#terms-error").show();
+                          isValid = false;
+                      } else $("#terms-error").hide();
+
+                      if (isValid){
+                       
+                        checkEmail(registerEmail.val())
+                      }
+                  });
+
+                  $("#login-email").on("blur", function () {
+                      if (!$(this).val().trim()) showError(this, "#login-email-error", "Email is required");
+                      else if (!validateEmail($(this).val())) showError(this, "#login-email-error", "Please enter a valid email");
+                      else showSuccess(this, "#login-email-error");
+                  });
+
+                  $("#login-password").on("blur", function () {
+                      if (!$(this).val().trim()) showError(this, "#login-password-error", "Password is required");
+                      else if ($(this).val().length < 6) showError(this, "#login-password-error", "Password must be at least 6 characters");
+                      else showSuccess(this, "#login-password-error");
+                  });
+
+                  const rememberedEmail = localStorage.getItem("rememberedEmail");
+                  if (rememberedEmail) {
+                      $("#login-email").val(rememberedEmail);
+                      $("#remember").prop("checked", true);
+                  }
+
+                  $("#toggle-password").on("click", function () {
+                      let input = $("#login-password"), icon = $("#toggle-password i");
+                      if (input.attr("type") === "password") {
+                          input.attr("type", "text");
+                          icon.removeClass("fa-eye").addClass("fa-eye-slash");
+                      } else {
+                          input.attr("type", "password");
+                          icon.removeClass("fa-eye-slash").addClass("fa-eye");
+                      }
+                  });
+
+                  $("#toggle-register-password").on("click", function () {
+                      let input = $("#register-password"), icon = $("#toggle-register-password i");
+                      if (input.attr("type") === "password") {
+                          input.attr("type", "text");
+                          icon.removeClass("fa-eye").addClass("fa-eye-slash");
+                      } else {
+                          input.attr("type", "password");
+                          icon.removeClass("fa-eye-slash").addClass("fa-eye");
+                      }
+                  });
+
+                  $("#toggle-register-confirm").on("click", function () {
+                      let input = $("#register-confirm"), icon = $("#toggle-register-confirm i");
+                      if (input.attr("type") === "password") {
+                          input.attr("type", "text");
+                          icon.removeClass("fa-eye").addClass("fa-eye-slash");
+                      } else {
+                          input.attr("type", "password");
+                          icon.removeClass("fa-eye-slash").addClass("fa-eye");
+                      }
+                  });
+              });
+
+            function checkEmail(email) {
+                fetch("/email_check", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email }),
+                })
+                    .then((res) => res.json())
+                    .then((data) => {
+                        const isLogin =window.location.pathname.includes("login");
+                        console.log(isLogin)
+                        const emailExists = data["message"];
+                      
+
+                        if (isLogin) {
+
+                            if (emailExists) {
+                              if ($("#remember").is(":checked")){
+                            localStorage.setItem("rememberedEmail", email)
+
+                            }
+                                $("#loginForm").submit();
+                            } else {
+                                console.log("❌ Email not found");
+                                alert("No account found for this email!");}
+                        } else {
+
+                            if (!emailExists) {
+                                $("#registerForm").submit();
+                            } else {
+                                console.log("❌ Email already registered");
+                                alert( "Email already registered! Please login instead.");
+                            }
+                        }
+                    })
+                    .catch((error) => console.log("Error:", error));
+            }
+        </script>
+    </body>
+</html>
